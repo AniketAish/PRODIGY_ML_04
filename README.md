@@ -1,56 +1,50 @@
-🏠 Indian House Price Predictor
+🖐️ Real-time Finger Counter using OpenCV and MediaPipe
 
-A simple and interactive web application built with Streamlit to predict house prices in major Indian cities. This project uses a Linear Regression model trained on synthetically generated data to provide price estimations.
+This project is a real-time finger counting application that uses a webcam to detect hands and count the number of raised fingers. The application is built with a user-friendly graphical interface using Tkinter.
 
-A placeholder for a screenshot of your running application.
+A GIF or screenshot showing the application detecting a hand and counting the fingers.
 ✨ Features
 
-    Interactive UI: A clean and user-friendly interface to input house details.
+    Real-time Hand Detection: Utilizes Google's MediaPipe library for fast and accurate hand landmark detection.
 
-    Dynamic Predictions: Get real-time price estimates based on your inputs.
+    Accurate Finger Counting: Implements a robust logic to count raised fingers by analyzing the position of finger landmarks.
 
-    Multiple Cities: Supports price prediction for major Indian cities like Mumbai, Delhi, Bangalore, and more.
+    User-Friendly GUI: A simple and intuitive interface built with Tkinter that allows users to easily start and stop the webcam feed.
 
-    Self-Contained: The model is trained on a synthetically generated dataset, making the project self-contained and easy to run without needing an external CSV file.
+    Cross-Platform: Built with Python and standard libraries, making it runnable on Windows, macOS, and Linux.
 
-    Data Transparency: Includes an option to view a sample of the data used for training the model.
+    Object-Oriented Structure: The code is organized into a clean, easy-to-understand class (FingerCounterApp).
 
-🛠️ Technology Stack
+🛠️ How It Works
 
-This project is built using the following core technologies:
+The application's functionality is based on a few key technologies:
 
-    Python: The core programming language.
+    OpenCV: Captures the video feed from the system's default webcam. It handles the real-time image processing and displays the final output video stream within the application window.
 
-    Streamlit: For creating and serving the web application.
+    MediaPipe Hands: This powerful library from Google detects the presence of hands in the video frame. It then returns a set of 21 landmarks (keypoints) for each detected hand, mapping out the joints and tips of all fingers.
 
-    Pandas & NumPy: For data generation, manipulation, and handling.
+    Counting Logic: The core finger counting logic is implemented by checking the vertical position of the fingertips' landmarks (tip_ids) relative to their corresponding lower joints.
 
-    Scikit-learn: For training the Linear Regression model.
+        For the four fingers (index, middle, ring, pinky), a finger is considered "up" if its tip is vertically higher than the joint two positions below it.
 
-⚙️ How It Works
+        For the thumb, the logic checks its horizontal position relative to a nearby landmark to account for its different orientation.
 
-The application's logic is self-contained within the main.py script and is broken down into three main parts:
-
-    Data Generation: The generate_synthetic_data() function programmatically creates a Pandas DataFrame with 1000 sample entries. It generates plausible data for features like Location, BHK_Type, Sqft, Bedrooms, and Bathrooms. The Price_Lakhs is then calculated as a function of these features with some added randomness to simulate a real-world dataset.
-
-    Model Training: The train_model() function takes this synthetic data, preprocesses it (using one-hot encoding for the Location feature), and trains a LinearRegression model. The Streamlit decorator @st.cache_data is used to cache the trained model, ensuring it doesn't need to retrain on every user interaction, which significantly speeds up the app.
-
-    Prediction Interface: The Streamlit GUI collects user inputs (City, BHK, Square Footage). When the user clicks the "Predict Price" button, these inputs are converted into a format the model understands (a one-hot encoded DataFrame row) and are fed to the trained model to generate a price prediction.
+    Tkinter: This standard Python library is used to create the graphical user interface (GUI). It provides the main window, the canvas for the video feed, and the "Start/Stop Camera" buttons.
 
 🚀 Getting Started
 
-To run this project on your local machine, please follow the steps below.
+To run this project on your local machine, follow these steps.
 1. Prerequisites
 
     Python 3.8 or higher
 
-    pip (Python package installer)
+    A working webcam connected to your system
 
 2. Installation & Setup
 
     Clone the repository:
 
-    git clone [https://github.com/AniketAish/PRODIGY_ML_04.git](https://github.com/AniketAish/PRODIGY_ML_04.git)
+    git clone [https://github.com/AniketNawale01/PRODIGY_ML_04.git](https://github.com/AniketNawale01/PRODIGY_ML_04.git)
     cd PRODIGY_ML_04
 
     Create a virtual environment (recommended):
@@ -66,36 +60,41 @@ To run this project on your local machine, please follow the steps below.
         .\venv\Scripts\activate
 
     Install the required packages:
-    Create a file named requirements.txt in the project directory and add the following lines to it:
+    Create a file named requirements.txt in the project directory and add the following lines:
 
-    streamlit
-    pandas
+    opencv-python
+    mediapipe
+    Pillow
     numpy
-    scikit-learn
 
-    Now, install them using pip:
+    Then, install them using pip:
 
     pip install -r requirements.txt
 
-    Run the Streamlit application:
+3. Running the Application
 
-    streamlit run main.py
+Execute the main Python script from your terminal:
 
-    Your web browser should automatically open to the application's URL (usually http://localhost:8501).
+python main.py
 
-📋 How to Use
+The application window will appear. Click the "Start Camera" button to begin the finger counting session.
+📄 Code Structure
 
-Once the application is running:
+    main.py: The single script containing the entire application logic.
 
-    Select a City from the dropdown menu.
+        FingerCounterApp class: An object-oriented structure that encapsulates all the components and logic of the app.
 
-    Choose the Flat Size (BHK) from the options.
+            __init__(): Initializes the UI, MediaPipe, and other variables.
 
-    Enter the Square Footage of the property.
+            create_widgets(): Sets up all the Tkinter GUI elements.
 
-    Click the "Predict Price" button.
+            toggle_camera(): Handles the logic for the start/stop button.
 
-    The estimated price will be displayed on the screen.
+            update_frame(): The main loop that reads a frame from the webcam, processes it, and updates the GUI.
+
+            process_frame(): Contains the core logic for hand detection and finger counting.
+
+            on_closing(): Ensures the webcam is properly released when the application window is closed.
 
 📄 License
 
